@@ -1,0 +1,79 @@
+digraph convergence {
+  graph [rankdir=TB, splines=ortho, nodesep=0.45, ranksep=0.60, bgcolor=white, fontname="Helvetica"];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=13, margin="0.12,0.07", penwidth=1.4];
+  edge  [fontname="Helvetica", fontsize=12, penwidth=1.6, arrowsize=0.75];
+
+  // ---- nodes
+  STIFF [label="ECM stiffness\n(OSF)",      fillcolor="#f2f2f2", color="#777777"];
+  ARE   [label="Arecoline / ROS",           fillcolor="#f2f2f2", color="#777777"];
+  FAT1  [label="FAT1 scaffold",             fillcolor="#f2f2f2", color="#777777"];
+  PIEZO [label="Piezo1",                    fillcolor="#bfe6e3", color="#2b8a86"];
+  VMEM  [label=<V<SUB>mem</SUB> depolarisation>, fillcolor="#bfe6e3", color="#2b8a86"];
+  GJIC  [label="GJIC / Cx43",               fillcolor="#ffe2b0", color="#c77d00"];
+  CAMK  [label="CaMKII",                    fillcolor="#ffe2b0", color="#c77d00"];
+  SRC   [label="c-Src",                     fillcolor="#ffe2b0", color="#c77d00"];
+  NF2   [label="NF2 / WWC1",                fillcolor="#ffc9be", color="#c0392b"];
+  MST   [label="MST1/2",                    fillcolor="#ffc9be", color="#c0392b"];
+  LATS  [label="LATS1/2",                   fillcolor="#ffc9be", color="#c0392b"];
+  YAP   [label="nuclear YAP/TAZ", shape=hexagon, fillcolor="#ffe3a3", color="#c77d00", penwidth=2.6];
+  TEAD  [label="TEAD",                      fillcolor="#e3d4f7", color="#6c3bb0"];
+  SOX2  [label="SOX2",                      fillcolor="#e3d4f7", color="#6c3bb0"];
+  TWIST [label="TWIST",                     fillcolor="#e3d4f7", color="#6c3bb0"];
+  CDH1  [label="E-cadherin (CDH1)",         fillcolor="#e3d4f7", color="#6c3bb0"];
+  OCT4  [label="OCT4",                      fillcolor="#e3d4f7", color="#6c3bb0"];
+
+  { rank=same; STIFF; ARE; FAT1; }
+  { rank=same; PIEZO; VMEM; GJIC; }
+  { rank=same; CAMK; }
+  { rank=same; NF2; MST; }
+  { rank=same; LATS; }
+  { rank=same; YAP; }
+  { rank=same; TEAD; SRC; }
+  { rank=same; SOX2; TWIST; }
+  legend [shape=plaintext, fillcolor=white, style="", margin=0, label=<
+    <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="3" CELLPADDING="2">
+      <TR><TD COLSPAN="2" ALIGN="LEFT"><B>Evidence for each edge</B></TD></TR>
+      <TR><TD BGCOLOR="#1b7837" WIDTH="30" HEIGHT="7"></TD><TD ALIGN="LEFT">demonstrated in oral / HNSCC tissue</TD></TR>
+      <TR><TD BGCOLOR="#2166ac" WIDTH="30" HEIGHT="7"></TD><TD ALIGN="LEFT">canonical Hippo biochemistry</TD></TR>
+      <TR><TD BGCOLOR="#d95f02" WIDTH="30" HEIGHT="7"></TD><TD ALIGN="LEFT">demonstrated, non-oral system</TD></TR>
+      <TR><TD BGCOLOR="#762a83" WIDTH="30" HEIGHT="7"></TD><TD ALIGN="LEFT">asserted in Ref. 1, or assumed</TD></TR>
+      <TR><TD COLSPAN="2" ALIGN="LEFT"> </TD></TR>
+      <TR><TD COLSPAN="2" ALIGN="LEFT">&#8594; activation &#160;&#160; &#8867; inhibition</TD></TR>
+      <TR><TD COLSPAN="2" ALIGN="LEFT">thick edge = demonstrated evidence (green, blue)</TD></TR>
+      <TR><TD COLSPAN="2" ALIGN="LEFT">L1&#8211;L5 mark edges that close a positive loop</TD></TR>
+    </TABLE>>];
+  { rank=same; OCT4; CDH1; legend; }
+
+  // ---- forward cascade (upstream -> YAP)
+  STIFF -> PIEZO [color="#1b7837", penwidth=3.6];
+  ARE -> VMEM [color="#762a83", penwidth=1.5];
+  GJIC -> CAMK [color="#d95f02", penwidth=1.5];
+  VMEM -> MST [color="#d95f02", arrowhead=tee, penwidth=1.5];
+  CAMK -> MST [color="#d95f02", penwidth=1.5];
+  FAT1 -> MST [color="#1b7837", penwidth=3.6];
+  NF2 -> MST [color="#2166ac", penwidth=3.6];
+  NF2 -> LATS [color="#2166ac", penwidth=3.6];
+  MST -> LATS [color="#2166ac", penwidth=3.6];
+  GJIC -> LATS [color="#d95f02", penwidth=1.5];
+  PIEZO -> LATS [color="#2166ac", arrowhead=tee, penwidth=3.6];
+  LATS -> YAP [color="#2166ac", arrowhead=tee, penwidth=3.6];
+
+  // ---- downstream of YAP
+  YAP -> TEAD [color="#2166ac", penwidth=3.6];
+  YAP -> SRC [color="#762a83", penwidth=1.5, taillabel="L2", labelfontsize=11, labelfontcolor="#762a83", labeldistance=1.6];
+  TEAD -> SOX2 [color="#1b7837", penwidth=3.6];
+  TEAD -> TWIST [color="#762a83", penwidth=1.5];
+  SOX2 -> OCT4 [color="#762a83", penwidth=1.5];
+  TWIST -> CDH1 [color="#1b7837", arrowhead=tee, penwidth=3.6];
+  CAMK -> TWIST [color="#762a83", arrowhead=tee, constraint=false, penwidth=1.5];
+
+  // ---- feedback loops (back edges, do not set rank)
+  SRC -> GJIC [color="#d95f02", arrowhead=tee, constraint=false, penwidth=1.5, taillabel="L2", labelfontsize=11, labelfontcolor="#d95f02", labeldistance=1.6];
+  SOX2 -> NF2 [color="#d95f02", arrowhead=tee, constraint=false, penwidth=1.5, taillabel="L1", labelfontsize=11, labelfontcolor="#d95f02", labeldistance=1.6];
+  CDH1 -> GJIC [color="#762a83", constraint=false, penwidth=1.5, taillabel="L4", labelfontsize=11, labelfontcolor="#762a83", labeldistance=1.6];
+  VMEM -> GJIC [color="#762a83", arrowhead=tee, constraint=false, penwidth=1.5, taillabel="L3", labelfontsize=11, labelfontcolor="#762a83", labeldistance=1.6];
+  GJIC -> VMEM [color="#d95f02", arrowhead=tee, constraint=false, penwidth=1.5, taillabel="L3", labelfontsize=11, labelfontcolor="#d95f02", labeldistance=1.6];
+  CDH1 -> TWIST [color="#762a83", arrowhead=tee, constraint=false, penwidth=1.5];
+  OCT4 -> SOX2 [color="#762a83", constraint=false, penwidth=1.5, taillabel="L5", labelfontsize=11, labelfontcolor="#762a83", labeldistance=1.6];
+  TWIST -> TWIST [color="#762a83", penwidth=1.5, taillabel="L4a", labelfontsize=11, labelfontcolor="#762a83", labeldistance=1.6];
+}

@@ -1,0 +1,72 @@
+---
+config:
+  layout: elk
+  elk:
+    nodePlacementStrategy: NETWORK_SIMPLEX
+    cycleBreakingStrategy: DEPTH_FIRST
+    mergeEdges: false
+  themeVariables:
+    fontFamily: "Helvetica, Arial, sans-serif"
+    fontSize: "17px"
+---
+flowchart TD
+  %% Acyclic version: single signaling epoch, feedback edges removed,
+  %% signs moved into structural equations (not into graph topology).
+
+  DENS["Cell density"]
+  MECH["Mechanical stress"]
+  VM["Vmem"]
+  GPCR["GPCR (CaSR / Wnt)"]
+  S100["S100 (A1, A8/9, A14, B)"]
+
+  PIEZO["Piezo1 / TRPV4"]
+  FAT1["FAT1"]
+  CA["Ca2+ i"]
+  CAM["Ca2+/CaM"]
+  RHO["RhoA/ROCK"]
+  PKC["PKC"]
+  CAMK["CaMKII"]
+  NF2["NF2/Merlin"]
+  NDR["Ndr1/2"]
+  MST["MST1/2"]
+  LATS["LATS1/2"]
+
+  YAP{{"YAP/TAZ N:C ratio<br/>CONVERGENCE NODE (collider)"}}
+
+  TEAD["YAP/TAZ-TEAD program"]
+  PHEN["EMT / proliferation / invasion / tumor growth"]
+
+  DENS --> VM
+  MECH --> VM
+  MECH --> PIEZO
+  GPCR --> CA
+  GPCR --> LATS
+  VM --> FAT1
+  FAT1 --> MST
+  PIEZO --> CA
+  CA --> RHO
+  CA --> PKC
+  CA --> CAM
+  CA --> NF2
+  CAM --> CAMK
+  CAM --> LATS
+  RHO --> LATS
+  PKC --> MST
+  PKC --> LATS
+  NF2 --> MST
+  NF2 --> LATS
+  S100 --> MST
+  S100 --> LATS
+  S100 --> FAT1
+  S100 --> NDR
+  MST --> LATS
+
+  LATS --> YAP
+  CAMK --> YAP
+  NDR --> YAP
+
+  YAP --> TEAD
+  TEAD --> PHEN
+
+  classDef node fill:#ffe3a3,stroke:#c77d00,stroke-width:3px,color:#000;
+  class YAP node;

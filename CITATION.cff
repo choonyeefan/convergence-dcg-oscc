@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software or these data, please cite the dataset and the paper it supports."
+title: "Convergence DCG model of Hippo-YAP in oral squamous cell carcinoma"
+abstract: >-
+  A directed cyclic graph model of the Hippo-YAP three-pillar convergence hypothesis in oral
+  squamous cell carcinoma, instantiated as a ten-node Boolean network with eighteen
+  independently deletable edges and an ODE reduction of the core transcriptional loop.
+type: software
+authors:
+  - family-names: Acharya
+    given-names: Surendra Kumar
+  - family-names: Choon
+    given-names: Yee Fan
+  - family-names: Choon
+    given-names: Yee Wen
+keywords:
+  - oral squamous cell carcinoma
+  - cancer stem cells
+  - Hippo-YAP signalling
+  - Boolean network
+  - bioelectric signalling
+license: MIT
+identifiers:
+  - type: doi
+    value: 10.17632/ydnmjv3nmb.1
+    description: Archived data and code release on Mendeley Data

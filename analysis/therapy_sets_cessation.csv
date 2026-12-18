@@ -1,0 +1,11 @@
+set,k,DIFF,sd
+TEAD,1,59.7,0.64
+GJIC,1,30.7,0.69
+Vmem,1,0.0,0.0
+Piezo,1,0.0,0.0
+TEAD + Vmem,2,100.0,0.0
+TEAD + Piezo,2,100.0,0.0
+GJIC + Vmem,2,100.0,0.0
+GJIC + Piezo,2,100.0,0.0
+TEAD + GJIC,2,66.4,0.78
+Vmem + Piezo,2,0.0,0.0

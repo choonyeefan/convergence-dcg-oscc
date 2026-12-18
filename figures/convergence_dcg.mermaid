@@ -1,0 +1,84 @@
+flowchart TD
+  %% ===== EXOGENOUS INPUTS (betel quid axis) =====
+  STIFF["ECM stiffness (OSF)"]
+  ARE["Arecoline / ROS"]
+  SRCk["c-Src / EGFR (constitutive)"]
+
+  %% ===== PILLAR 1: BIOELECTRIC =====
+  VMEM["Vmem depolarisation"]
+  KCNA2["KCNA2 / Kv1.2"]
+  PIEZO["Piezo1 voltage-gated"]
+
+  %% ===== PILLAR 2: GJIC =====
+  GJIC["GJIC / membrane Cx43"]
+  CAW["Ca2+ wave"]
+  CAMK["CaMKII"]
+
+  %% ===== PILLAR 3: HIPPO =====
+  FAT1["FAT1 scaffold"]
+  MST["MST1/2"]
+  LATS["LATS1/2"]
+
+  %% ===== CONVERGENCE NODE =====
+  YAP{{"NUCLEAR YAP/TAZ<br/>convergence node"}}
+
+  %% ===== GRN / CSC OUTPUT =====
+  TEAD["TAZ-TEAD4"]
+  SOX2["SOX2"]
+  NF2["NF2 / WWC1 Hippo activators"]
+  MTOR["NRG1/AXL -> mTORC1"]
+  EMT["pEMT: PDPN, vimentin up, E-cad down"]
+  INV["CXCL1/2 -> G-MDSC -> MMP8/9 invasion"]
+  CSC(["CSC attractor state"])
+
+  %% --- inputs ---
+  STIFF --> PIEZO
+  ARE --> VMEM
+  ARE --> SRCk
+
+  %% --- bioelectric onto Hippo / node ---
+  VMEM -->|"FAT1-dependent, lowers MST"| MST
+  FAT1 -->|"scaffolds MST"| MST
+  KCNA2 --> YAP
+  PIEZO -->|"Ca2+ influx"| CAW
+  VMEM <-->|"voltage gating"| PIEZO
+
+  %% --- GJIC homeostatic arm (cut when fragmented) ---
+  GJIC -->|"propagates wave"| CAW
+  CAW --> CAMK
+  CAMK -->|"activates"| MST
+  GJIC -.->|"buffers depol"| VMEM
+  GJIC -->|"ZO-1 / PTPN14"| LATS
+
+  %% --- Hippo core ---
+  MST -->|"activates"| LATS
+  LATS -->|"blocks YAP"| YAP
+
+  %% --- node to GRN / outputs ---
+  YAP --> TEAD
+  TEAD --> SOX2
+  YAP --> MTOR
+  YAP --> EMT
+  YAP --> INV
+  SOX2 --> CSC
+  MTOR --> CSC
+  EMT --> CSC
+  INV --> CSC
+
+  %% ===== POSITIVE FEEDBACK LOOPS (attractor generators, thick) =====
+  SOX2 ==>|"represses, loop +"| NF2
+  NF2 -->|"activates Hippo"| LATS
+  YAP ==>|"activates, loop +"| SRCk
+  SRCk ==>|"closes Cx43, loop +"| GJIC
+  VMEM ==>|"impairs gating, loop +"| GJIC
+
+  classDef bio fill:#bfe6e3,stroke:#2b8a86,color:#000;
+  classDef gjic fill:#ffe2b0,stroke:#c77d00,color:#000;
+  classDef hippo fill:#ffc9be,stroke:#c0392b,color:#000;
+  classDef grn fill:#e3d4f7,stroke:#6c3bb0,color:#000;
+  classDef cnode fill:#ffe3a3,stroke:#c77d00,stroke-width:3px,color:#000;
+  class VMEM,KCNA2,PIEZO bio;
+  class GJIC,CAW,CAMK gjic;
+  class FAT1,MST,LATS hippo;
+  class TEAD,SOX2,NF2,MTOR,EMT,INV,CSC grn;
+  class YAP cnode;

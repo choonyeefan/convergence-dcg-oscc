@@ -1,0 +1,7 @@
+beta,D_off,D_on,stable_at_probe,status
+0.38,,,1,"monostable (beta < beta*): single state, no low branch to probe"
+0.4,,,1,"monostable (beta < beta*): single state, no low branch to probe"
+0.43,0.2345,0.2351,1,D=0.22 below D_off: no low branch
+0.44,0.2299,0.2322,1,D=0.22 below D_off: no low branch
+0.46,0.2199,0.2269,2,probe inside bistable window
+0.6,0.1351,0.2018,1,D=0.22 above D_on: no low branch

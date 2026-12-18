@@ -1,0 +1,61 @@
+agents,n_agents,fat1,cessation,treated_DIFF,released_DIFF,released_sd
+TEAD inhibition,1,FAT1 intact,True,0.0,60.05499999999421,0.19063053270657365
+TEAD inhibition,1,FAT1 intact,False,0.0,0.0,0.0
+TEAD inhibition,1,FAT1 loss,True,0.0,60.05499999999421,0.19063053270657365
+TEAD inhibition,1,FAT1 loss,False,0.0,0.0,0.0
+GJIC restoration,1,FAT1 intact,True,0.0,30.45599999999746,0.07459222479587756
+GJIC restoration,1,FAT1 intact,False,0.0,0.0,0.0
+GJIC restoration,1,FAT1 loss,True,0.0,23.952999999998177,0.1174989361653846
+GJIC restoration,1,FAT1 loss,False,0.0,0.0,0.0
+Vmem hyperpolarisation,1,FAT1 intact,True,0.0,0.0,0.0
+Vmem hyperpolarisation,1,FAT1 intact,False,0.0,0.0,0.0
+Vmem hyperpolarisation,1,FAT1 loss,True,0.0,0.0,0.0
+Vmem hyperpolarisation,1,FAT1 loss,False,0.0,0.0,0.0
+Piezo inhibition,1,FAT1 intact,True,0.0,0.0,0.0
+Piezo inhibition,1,FAT1 intact,False,0.0,0.0,0.0
+Piezo inhibition,1,FAT1 loss,True,0.0,0.0,0.0
+Piezo inhibition,1,FAT1 loss,False,0.0,0.0,0.0
+TEAD inhibition + GJIC restoration,2,FAT1 intact,True,0.0,66.60499999999348,0.34786491631087674
+TEAD inhibition + GJIC restoration,2,FAT1 intact,False,0.0,0.0,0.0
+TEAD inhibition + GJIC restoration,2,FAT1 loss,True,0.0,64.06999999999377,0.206276513447337
+TEAD inhibition + GJIC restoration,2,FAT1 loss,False,0.0,0.0,0.0
+TEAD inhibition + Vmem hyperpolarisation,2,FAT1 intact,True,99.99999999998981,99.99999999998981,0.0
+TEAD inhibition + Vmem hyperpolarisation,2,FAT1 intact,False,99.99999999998981,0.0,0.0
+TEAD inhibition + Vmem hyperpolarisation,2,FAT1 loss,True,99.99999999998981,99.99999999998981,0.0
+TEAD inhibition + Vmem hyperpolarisation,2,FAT1 loss,False,99.99999999998981,0.0,0.0
+TEAD inhibition + Piezo inhibition,2,FAT1 intact,True,99.99999999998981,99.99999999998981,0.0
+TEAD inhibition + Piezo inhibition,2,FAT1 intact,False,99.99999999998981,0.0,0.0
+TEAD inhibition + Piezo inhibition,2,FAT1 loss,True,99.99999999998981,99.99999999998981,0.0
+TEAD inhibition + Piezo inhibition,2,FAT1 loss,False,99.99999999998981,0.0,0.0
+GJIC restoration + Vmem hyperpolarisation,2,FAT1 intact,True,99.99999999998981,99.99999999998981,0.0
+GJIC restoration + Vmem hyperpolarisation,2,FAT1 intact,False,99.99999999998981,0.0,0.0
+GJIC restoration + Vmem hyperpolarisation,2,FAT1 loss,True,99.99999999998981,99.99999999998981,0.0
+GJIC restoration + Vmem hyperpolarisation,2,FAT1 loss,False,99.99999999998981,0.0,0.0
+GJIC restoration + Piezo inhibition,2,FAT1 intact,True,99.99999999998981,99.99999999998981,0.0
+GJIC restoration + Piezo inhibition,2,FAT1 intact,False,99.99999999998981,0.0,0.0
+GJIC restoration + Piezo inhibition,2,FAT1 loss,True,99.99999999998981,99.99999999998981,0.0
+GJIC restoration + Piezo inhibition,2,FAT1 loss,False,99.99999999998981,0.0,0.0
+Vmem hyperpolarisation + Piezo inhibition,2,FAT1 intact,True,0.0,0.0,0.0
+Vmem hyperpolarisation + Piezo inhibition,2,FAT1 intact,False,0.0,0.0,0.0
+Vmem hyperpolarisation + Piezo inhibition,2,FAT1 loss,True,0.0,0.0,0.0
+Vmem hyperpolarisation + Piezo inhibition,2,FAT1 loss,False,0.0,0.0,0.0
+TEAD inhibition + GJIC restoration + Vmem hyperpolarisation,3,FAT1 intact,True,99.99999999998981,99.99999999998981,0.0
+TEAD inhibition + GJIC restoration + Vmem hyperpolarisation,3,FAT1 intact,False,99.99999999998981,0.0,0.0
+TEAD inhibition + GJIC restoration + Vmem hyperpolarisation,3,FAT1 loss,True,99.99999999998981,99.99999999998981,0.0
+TEAD inhibition + GJIC restoration + Vmem hyperpolarisation,3,FAT1 loss,False,99.99999999998981,0.0,0.0
+TEAD inhibition + GJIC restoration + Piezo inhibition,3,FAT1 intact,True,99.99999999998981,99.99999999998981,0.0
+TEAD inhibition + GJIC restoration + Piezo inhibition,3,FAT1 intact,False,99.99999999998981,0.0,0.0
+TEAD inhibition + GJIC restoration + Piezo inhibition,3,FAT1 loss,True,99.99999999998981,99.99999999998981,0.0
+TEAD inhibition + GJIC restoration + Piezo inhibition,3,FAT1 loss,False,99.99999999998981,0.0,0.0
+TEAD inhibition + Vmem hyperpolarisation + Piezo inhibition,3,FAT1 intact,True,99.99999999998981,99.99999999998981,0.0
+TEAD inhibition + Vmem hyperpolarisation + Piezo inhibition,3,FAT1 intact,False,99.99999999998981,0.0,0.0
+TEAD inhibition + Vmem hyperpolarisation + Piezo inhibition,3,FAT1 loss,True,99.99999999998981,99.99999999998981,0.0
+TEAD inhibition + Vmem hyperpolarisation + Piezo inhibition,3,FAT1 loss,False,99.99999999998981,0.0,0.0
+GJIC restoration + Vmem hyperpolarisation + Piezo inhibition,3,FAT1 intact,True,99.99999999998981,99.99999999998981,0.0
+GJIC restoration + Vmem hyperpolarisation + Piezo inhibition,3,FAT1 intact,False,99.99999999998981,0.0,0.0
+GJIC restoration + Vmem hyperpolarisation + Piezo inhibition,3,FAT1 loss,True,99.99999999998981,99.99999999998981,0.0
+GJIC restoration + Vmem hyperpolarisation + Piezo inhibition,3,FAT1 loss,False,99.99999999998981,0.0,0.0
+TEAD inhibition + GJIC restoration + Vmem hyperpolarisation + Piezo inhibition,4,FAT1 intact,True,99.99999999998981,99.99999999998981,0.0
+TEAD inhibition + GJIC restoration + Vmem hyperpolarisation + Piezo inhibition,4,FAT1 intact,False,99.99999999998981,0.0,0.0
+TEAD inhibition + GJIC restoration + Vmem hyperpolarisation + Piezo inhibition,4,FAT1 loss,True,99.99999999998981,99.99999999998981,0.0
+TEAD inhibition + GJIC restoration + Vmem hyperpolarisation + Piezo inhibition,4,FAT1 loss,False,99.99999999998981,0.0,0.0

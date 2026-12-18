@@ -1,0 +1,43 @@
+---
+config:
+  layout: elk
+  elk:
+    nodePlacementStrategy: NETWORK_SIMPLEX
+    cycleBreakingStrategy: DEPTH_FIRST
+    mergeEdges: false
+  themeVariables:
+    fontFamily: "Helvetica, Arial, sans-serif"
+    fontSize: "17px"
+---
+flowchart TD
+  %% The DCG's two feedback loops, unrolled over time -> acyclic staircase.
+  YAP0["YAP_t"]
+  YAP1["YAP_(t+1)"]
+  YAP2["YAP_(t+2)"]
+
+  PZ1["Piezo1_(t+1)"]
+  CA1["Ca_(t+1)"]
+  EC1["E-cad_(t+1)"]
+  LATS1["LATS_(t+1)"]
+
+  PZ2["Piezo1_(t+2)"]
+  CA2["Ca_(t+2)"]
+  EC2["E-cad_(t+2)"]
+  LATS2["LATS_(t+2)"]
+
+  YAP0 -->|"+ Piezo1 (positive loop)"| PZ1
+  PZ1 --> CA1
+  CA1 --> LATS1
+  YAP0 -->|"E-cad (negative loop)"| EC1
+  EC1 -->|"activates Hippo"| LATS1
+  LATS1 --> YAP1
+
+  YAP1 -->|"+ Piezo1"| PZ2
+  PZ2 --> CA2
+  CA2 --> LATS2
+  YAP1 -->|"E-cad"| EC2
+  EC2 --> LATS2
+  LATS2 --> YAP2
+
+  classDef node fill:#ffe3a3,stroke:#c77d00,stroke-width:3px,color:#000;
+  class YAP0,YAP1,YAP2 node;

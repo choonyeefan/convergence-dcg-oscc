@@ -1,0 +1,5 @@
+regime,scenario,Abortive,Holoclone,Meroclone,Paraclone,Holoclone-E
+Su regime (TEAD->TWIST intact),Normal,14.1,67.1,7.2,11.7,0.0
+Su regime (TEAD->TWIST intact),Betel quid (full),0.0,100.0,0.0,0.0,0.0
+Harper regime (TEAD->TWIST absent),Normal,15.7,28.0,9.2,9.2,38.0
+Harper regime (TEAD->TWIST absent),Betel quid (full),0.0,37.5,0.0,0.0,62.5
