@@ -19,6 +19,8 @@ Archived release: Mendeley Data, [10.17632/ydnmjv3nmb.1](https://doi.org/10.1763
 analysis/   all modules and data tables, flat, so imports and output paths work unmodified
 figures/    machine-readable figure sources
 legacy/     the author's first-version modules, kept for provenance; NOT used for any published number
+netlogo/    an independent NetLogo reimplementation of the junction-coupled lattice, with its
+            validation record and BehaviorSpace outputs
 ```
 
 ## Running
@@ -45,6 +47,36 @@ network access, no data beyond what is in this repository.
 | `protocol_and_sensitivity.py` | therapy sets, basin protocol, loop-gain sensitivity, probe window |
 | `run_sweep.py` | driver producing `lattice_sweep.csv` |
 | `make_fig.py` | driver producing the Figure 5 panels from `lattice_sweep.csv` |
+
+## The NetLogo reimplementation
+
+`netlogo/JunctionalRescue.nlogox` (NetLogo 7.0.4) is an independent, agent-based reimplementation
+of the junction-coupled lattice. It was written for the companion tissue-geometry analysis and is
+included here because it bears directly on Figure 5: it shares no library, no random number stream
+and not even the programming paradigm with `gjic_lattice.py`, so agreement between them is evidence
+that the published threshold is not an artefact of the Python implementation.
+
+`netlogo/NETLOGO_VALIDATION.md` is the validation record, run headless. In summary:
+
+- The three canonical states — DIFF_HEALTHY, DIFF_DEPOL and CSC — are fixed points of the ten rules
+  as transcribed into NetLogo. A mistranscribed rule would break at least one.
+- **The critical coupling c\* = 0.50 on the Moore-8 lattice is reproduced.** The NetLogo tissue
+  clears nothing at any c ≤ 0.5 and first clears at c = 0.525, the first grid point above 0.5.
+- Across the threshold sweep the largest absolute difference between the two implementations is
+  0.0088, with independent RNG streams and different replicate counts.
+
+**Scope, stated honestly.** This is implementation replication, not empirical validation: it shows
+the two codes compute the same thing, not that the lattice is a correct account of oral epithelium.
+The manuscript's limitation stands — c\* = 0.50 follows from the chosen functional form rather than
+from measurement.
+
+Experiments `3-coupling-form` and `4-geometric-escape`, and the `tissues/` Delaunay inputs, back the
+companion tissue-geometry analysis rather than any number in this manuscript. They are included so
+the validation record can be re-run whole.
+
+Re-running needs NetLogo 7.0.4; nothing else in this repository depends on it. Note that
+BehaviorSpace re-seeds every run, so comparisons must be normalised by `seeded-fraction` —
+comparing raw `csc-fraction` across c manufactures an apparent clearance below the threshold.
 
 ## Reproducibility, stated honestly
 

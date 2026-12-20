@@ -1,0 +1,8 @@
+"BehaviorSpace results (NetLogo 7.0.4)","Table version 2.0"
+"JunctionalRescue.nlogox"
+"0-self-check"
+"12/03/2026 13:34:44:541 +0800"
+"min-pxcor","max-pxcor","min-pycor","max-pycor"
+"-15","15","-15","15"
+"[run number]","lattice-side","stiffness?","arecoline?","fat1-intact?","geometry","junctional-drive","seeding","seed-fraction","focus-size","coupling-c","[step]","csc-fraction","mean-degree"
+"1","30","false","false","true","Moore-8 lattice","fraction of perimeter","well-mixed","0.2","16","0","0","0.2011111111111111","8"
